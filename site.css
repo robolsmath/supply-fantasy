@@ -142,3 +142,10 @@ th.sorted { color: var(--ink); } th.sorted::after { content: ' ↑'; font-size: 
 @media (max-width: 640px) { .mt .side .logo { width: 26px; height: 26px; } .mt .side .sw { gap: 7px; } }
 
 .logo { border-radius: 50%; object-fit: cover; flex: none; background: transparent; }
+/* phones: match cards wrap long team names instead of pushing the page sideways */
+@media (max-width: 640px) { .mt table { table-layout: fixed; } .mt td.side { width: auto; white-space: normal; overflow-wrap: anywhere; } .mt td.mid { width: 82px; } .mt .side .sw > div { min-width: 0; } }
+.writeup .trades tr:hover { background: none; }
+/* phones: keep the season and week pickers inside the screen */
+@media (max-width: 480px) { .top { gap: 6px; padding-left: 12px; padding-right: 12px; } .pickers { gap: 4px; min-width: 0; } .pickers .stepper { gap: 3px; min-width: 0; } .pickers select { font-size: 13px; padding-left: 10px; padding-right: 24px; background-position: right 8px center; min-width: 0; text-overflow: ellipsis; } .pickers #season { max-width: 92px; } .pickers #week { max-width: 104px; } .pickers .stepper button, .pickers .round { width: 30px; height: 30px; flex: none; } }
+@media (max-width: 360px) { .top .brand { display: none; } .top { justify-content: center; } }
+.writeup .trades tbody tr:nth-last-child(2) td[rowspan] { border-bottom: 0; }

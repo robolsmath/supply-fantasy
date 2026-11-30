@@ -245,9 +245,9 @@ function slotRoster(d) {
 }
 function slotTrades(d) {
   const list = d.players?.trades; if (!list?.length) return null;
-  const who = (m) => td(team(m), 'l');
-  return tbl(['Week', { t: 'Team', l: true }, 'Receives', { t: 'Team', l: true }, 'Receives'],
-    list.map((t) => [td(t.week ?? '–'), ...t.sides.flatMap((x) => [who(x.manager), td(h('div', x.received.map((n) => h('div', n))))])]));
+  // one row per side, so it fits a phone without swiping
+  return h('div', { class: 'trades' }, tbl(['Week', { t: 'Team', l: true }, 'Receives'],
+    list.flatMap((t) => t.sides.map((x, i) => [...(i ? [] : [h('td', { rowspan: t.sides.length }, t.week ?? '–')]), td(team(x.manager), 'l'), td(h('div', x.received.map((n) => h('div', n))))]))));
 }
 const SLOTS = { 'roster-strength': slotRoster, trades: slotTrades };
 function fillSlots(root, d) {
