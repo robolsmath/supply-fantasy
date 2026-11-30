@@ -222,7 +222,7 @@ async function showIntro(seasonEntry) {
 const pages = (s) => (s.intro ? [{ week: 0, label: s.intro.label }] : []).concat(s.weeks);
 const chips = (s) => h('div', { class: 'chips' }, pages(s).map((w) => h('a', { href: `#/${s.id}/${w.week}`, class: `${w.week === state.week ? 'sel' : ''} ${w.week > (s.regular_season_end || 99) ? 'po' : ''}` }, w.week === 0 ? 'Intro' : w.week)));
 
-// ---------- tables a write-up can place with {{injuries}} and {{roster-strength}} (numbers come from the week's player snapshot)
+// ---------- tables a write-up can place with {{trades}} and {{roster-strength}} (numbers come from the week's player snapshot)
 const nice = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
 const stack = (a) => (a.length ? h('div', a.map((x) => h('div', x.name))) : '–');
 function injuries(d) {
@@ -243,7 +243,13 @@ function slotRoster(d) {
       T.map((t) => [td(h('b', t.standing ?? '–')), td(team(t.manager, t.team), 'l'), cell(fix(t.avg_rank), rAvg(t)), cell(fix(t.median_rank, 0), rMed(t)), cell(fix(t.top_avg), rTop(t)),
         td(t.best ? [t.best.name, h('small', { class: 'muted' }, ` #${t.best.rank}`)] : '–', 'l'), ...p.tops.map((k) => cell(t.top[k] || '–', rC[k](t))), td(t.out.length ? h('span', { class: 'down' }, t.out.length) : '–')]), { cls: 'dense' }));
 }
-const SLOTS = { 'roster-strength': slotRoster };
+function slotTrades(d) {
+  const list = d.players?.trades; if (!list?.length) return null;
+  const who = (m) => td(team(m), 'l');
+  return tbl(['Week', { t: 'Team', l: true }, 'Receives', { t: 'Team', l: true }, 'Receives'],
+    list.map((t) => [td(t.week ?? '–'), ...t.sides.flatMap((x) => [who(x.manager), td(h('div', x.received.map((n) => h('div', n))))])]));
+}
+const SLOTS = { 'roster-strength': slotRoster, trades: slotTrades };
 function fillSlots(root, d) {
   for (const el of root.querySelectorAll('.slot')) { const node = SLOTS[el.dataset.slot]?.(d); node ? el.replaceChildren(node) : el.remove(); }
   return root;
