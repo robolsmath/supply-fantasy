@@ -4,7 +4,7 @@
 - **Gian knocks off Marvi.** He won 5-4 despite Marvi's league-best 694 points, helped by 53 steals, for his third straight win. Gian and Jeffrey shared the best week in the league (average category rank 4.17).
 - **Shaun makes it five in a row** with a 5-4 escape against Junnil, and he is up to #3.
 - **Aaron has back-to-back wins** for the first time this season after beating Mac 7-2.
-- **Mac is the only team still without a win.** He is 0-6 and had the weakest week in the league (average category rank 9.67) with only 354 points.
+- **Luck of the draw:** Marvi was the unlucky one. His numbers would have beaten eight of the other 11 teams, but he was matched with one of the three that were better. Aaron was the lucky one: he could have beaten only two teams, and Mac was one of them.
 - **Two trades so far this season:**
 
 {{trades}}
